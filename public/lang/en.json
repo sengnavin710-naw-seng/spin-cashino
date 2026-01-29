@@ -1,0 +1,68 @@
+{
+    "nav": {
+        "title": "LUCKY SPIN",
+        "logout": "Logout"
+    },
+    "spin": {
+        "enterCode": "ENTER CODE",
+        "spinNow": "SPIN NOW",
+        "spinning": "SPINNING..."
+    },
+    "history": {
+        "title": "HISTORY",
+        "time": "TIME",
+        "user": "USER",
+        "prize": "PRIZE",
+        "noHistory": "No spin history yet",
+        "filterByDate": "Filter by date",
+        "clearAll": "Clear All"
+    },
+    "auth": {
+        "login": "Login",
+        "register": "Register",
+        "username": "Username",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "loginSuccess": "Login successful!",
+        "registerSuccess": "Registration successful!",
+        "invalidCredentials": "Invalid username or password",
+        "enterUsername": "Enter your username",
+        "rememberMe": "Remember Me",
+        "play": "Play Now",
+        "welcomeBack": "Welcome back",
+        "connecting": "Connecting..."
+    },
+    "messages": {
+        "congrats": "Congratulations!",
+        "youWon": "You won",
+        "invalidCode": "Invalid Code",
+        "codeUsed": "Code already used",
+        "codeExpired": "Code has expired",
+        "codeDisabled": "Code is disabled",
+        "error": "An error occurred",
+        "claimPrize": "Claim Prize",
+        "connectionError": "Connection error",
+        "tooManyRequests": "Too many requests, please wait",
+        "userBlocked": "Your account is blocked"
+    },
+    "alerts": {
+        "logoutTitle": "Logout?",
+        "logoutText": "You will need to login again to play",
+        "logoutConfirm": "Logout",
+        "logoutCancel": "Cancel",
+        "errorTitle": "Oops...",
+        "codeError": "Invalid code",
+        "welcome": "Welcome to the casino!",
+        "clearHistoryConfirm": "Delete all history records?"
+    },
+    "common": {
+        "loading": "Loading...",
+        "save": "Save",
+        "cancel": "Cancel",
+        "confirm": "Confirm",
+        "delete": "Delete",
+        "edit": "Edit",
+        "yes": "Yes",
+        "no": "No"
+    }
+}

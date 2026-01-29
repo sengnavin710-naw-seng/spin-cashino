@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Lucky Spin</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Page-specific local overrides */
+    body {
+      justify-content: center;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(9, 10, 15, 0.85) 0%, #090A0F 100%);
+      z-index: -1;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="auth-container glass-panel">
+    <div class="text-center mb-8">
+      <img src="logo.jpg" alt="Logo"
+        style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 3px solid var(--gold);">
+      <h1 class="text-2xl font-bold text-gradient-gold uppercase tracking-wider">ကံကောင်း စပင်</h1>
+      <p class="text-sm text-muted" style="color: var(--text-muted);">ကစားရန် နာမည်ထည့်ပါ</p>
+    </div>
+
+    <div id="messageBox" class="text-center text-sm font-medium h-6 mb-4 transition-all"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+      <div class="input-group mb-4">
+        <label class="text-xs text-muted mb-2 block uppercase tracking-wider">ကစားသမား အမည်</label>
+        <input type="text" id="login-user" class="input-field text-center text-lg font-bold" placeholder="ဧည့်သည် အမည်"
+          required autocomplete="off">
+      </div>
+
+      <!-- Remember Me Checkbox -->
+      <div class="mb-6" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <input type="checkbox" id="rememberMe"
+          style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary);">
+        <label for="rememberMe" style="font-size: 14px; color: var(--text-muted); cursor: pointer;">မှတ်ထားမည် (Remember
+          Me)</label>
+      </div>
+
+      <button type="button" class="btn btn-primary w-full py-3 rounded-lg text-lg" onclick="handleLogin()"
+        style="width: 100%; padding: 14px; border-radius: 12px;">
+        ကစားမည် <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </form>
+
+    <div class="mt-6 text-center">
+      <p class="text-xs text-muted opacity-50">ကစားခြင်းဖြင့် စည်းမျဉ်းများကို လက်ခံသည်</p>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Use same origin for API calls
+    const API_BASE_URL = window.location.origin;
+
+    // 💡 Show Message with Colors
+    function showMessage(text, isError = false) {
+      const mb = document.getElementById("messageBox");
+      mb.textContent = text;
+      mb.style.color = isError ? "var(--accent-red)" : "var(--accent-green)";
+    }
+
+    // 🔐 Check Remember Me on page load
+    document.addEventListener('DOMContentLoaded', function () {
+      const rememberedUser = localStorage.getItem('rememberedUser');
+      const rememberMeEnabled = localStorage.getItem('rememberMe') === 'true';
+
+      if (rememberedUser && rememberMeEnabled) {
+        // Auto-fill username
+        document.getElementById('login-user').value = rememberedUser;
+        document.getElementById('rememberMe').checked = true;
+
+        // Auto-login after a short delay
+        showMessage("ပြန်ဝင်နေသည်... " + rememberedUser, false);
+        setTimeout(() => handleLogin(), 500);
+      }
+    });
+
+    // 🧠 Login API (Guest / User)
+    async function handleLogin() {
+      const username = document.getElementById("login-user").value.trim();
+      const rememberMe = document.getElementById("rememberMe").checked;
+
+      if (!username) {
+        showMessage("နာမည်ထည့်ပါ", true);
+        return;
+      }
+
+      // Loading State
+      const btn = document.querySelector('#loginForm button');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ချိတ်ဆက်နေသည်...';
+      btn.disabled = true;
+
+      try {
+        // Send rememberMe flag to server
+        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: 'include',
+          body: JSON.stringify({ username, rememberMe })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          const finalUser = (data.username || username).trim();
+          localStorage.setItem("username", finalUser);
+
+          // 🔐 Save Remember Me preference
+          if (rememberMe) {
+            localStorage.setItem('rememberedUser', finalUser);
+            localStorage.setItem('rememberMe', 'true');
+          } else {
+            localStorage.removeItem('rememberedUser');
+            localStorage.removeItem('rememberMe');
+          }
+
+          showMessage("ကြိုဆိုပါသည်! ကာစီနိုသို့ဝင်နေသည်...", false);
+          setTimeout(() => window.location.href = "spin.html", 1000);
+        } else {
+          showMessage(data.message || "ဝင်ခွင့်ပိတ်ထားသည်", true);
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+
+          // Clear remember if login failed
+          localStorage.removeItem('rememberedUser');
+          localStorage.removeItem('rememberMe');
+        }
+      } catch (err) {
+        console.error(err);
+        showMessage("ချိတ်ဆက်မှုအမှား", true);
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+
+</html>

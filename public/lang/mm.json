@@ -1,0 +1,68 @@
+{
+    "nav": {
+        "title": "ကံကောင်း စပင်",
+        "logout": "ထွက်မည်"
+    },
+    "spin": {
+        "enterCode": "ကုဒ်ထည့်ပါ",
+        "spinNow": "ကစားမည်",
+        "spinning": "လှည့်နေသည်..."
+    },
+    "history": {
+        "title": "မှတ်တမ်း",
+        "time": "အချိန်",
+        "user": "ကစားသူ",
+        "prize": "ဆုလာဘ်",
+        "noHistory": "မှတ်တမ်းမရှိသေးပါ",
+        "filterByDate": "ရက်စွဲဖြင့် စစ်ထုတ်ပါ",
+        "clearAll": "အားလုံးဖျက်မည်"
+    },
+    "auth": {
+        "login": "ဝင်မည်",
+        "register": "စာရင်းသွင်းမည်",
+        "username": "အမည်",
+        "password": "စကားဝှက်",
+        "confirmPassword": "စကားဝှက်အတည်ပြုပါ",
+        "loginSuccess": "ဝင်ရောက်မှု အောင်မြင်ပါသည်!",
+        "registerSuccess": "စာရင်းသွင်းမှု အောင်မြင်ပါသည်!",
+        "invalidCredentials": "အမည် သို့မဟုတ် စကားဝှက် မှားနေသည်",
+        "enterUsername": "နာမည်ထည့်ပါ",
+        "rememberMe": "မှတ်ထားမည်",
+        "play": "ကစားမည်",
+        "welcomeBack": "ပြန်ဝင်နေသည်",
+        "connecting": "ချိတ်ဆက်နေသည်..."
+    },
+    "messages": {
+        "congrats": "ဂုဏ်ယူပါသည်!",
+        "youWon": "သင်ရရှိသည်မှာ",
+        "invalidCode": "ကုဒ်မှားနေသည်",
+        "codeUsed": "ကုဒ်အသုံးပြုပြီးဖြစ်သည်",
+        "codeExpired": "ကုဒ်သက်တမ်းကုန်သွားပြီ",
+        "codeDisabled": "ကုဒ်ပိတ်ထားသည်",
+        "error": "အမှားဖြစ်သွားသည်",
+        "claimPrize": "ဆုလက်ခံမည်",
+        "connectionError": "ချိတ်ဆက်မှုအမှား",
+        "tooManyRequests": "ကစားမှု များလွန်းနေသည်၊ ခဏစောင့်ပါ",
+        "userBlocked": "သင့်အကောင့်ကို ပိတ်ထားသည်"
+    },
+    "alerts": {
+        "logoutTitle": "ထွက်မည်လား?",
+        "logoutText": "ဂိမ်းကစားရန် ပြန်လည်ဝင်ရောက်ရမည်",
+        "logoutConfirm": "ထွက်မည်",
+        "logoutCancel": "မလုပ်တော့ပါ",
+        "errorTitle": "အိုး...",
+        "codeError": "ကုဒ်မှားနေသည်",
+        "welcome": "ကြိုဆိုပါသည်! ကာစီနိုသို့ဝင်နေသည်",
+        "clearHistoryConfirm": "မှတ်တမ်းအားလုံးကိုဖျက်မလား?"
+    },
+    "common": {
+        "loading": "ဖွင့်နေသည်...",
+        "save": "သိမ်းမည်",
+        "cancel": "မလုပ်တော့ပါ",
+        "confirm": "အတည်ပြုမည်",
+        "delete": "ဖျက်မည်",
+        "edit": "ပြင်မည်",
+        "yes": "ဟုတ်ကဲ့",
+        "no": "မဟုတ်ပါ"
+    }
+}

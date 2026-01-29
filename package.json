@@ -1,0 +1,25 @@
+{
+  "name": "spin-wheel-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "express-socket.io-session": "^1.3.5",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.2",
+    "socket.io": "^4.8.3"
+  }
+}

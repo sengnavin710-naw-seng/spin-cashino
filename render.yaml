@@ -1,0 +1,29 @@
+# Render Blueprint - Spin Wheel Application
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: spin-wheel
+    env: node
+    region: singapore  # เลือก region ใกล้ที่สุด
+    plan: free  # หรือ starter สำหรับ production
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGO_URI
+        sync: false  # ต้องกรอกเองใน Render Dashboard
+      - key: SESSION_SECRET
+        generateValue: true  # Render จะสร้างให้อัตโนมัติ
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SEED_USERNAME
+        sync: false  # ต้องกรอกเองใน Render Dashboard
+      - key: ADMIN_SEED_PASSWORD
+        sync: false
+      - key: PRODUCTION_URL
+        sync: false  # ใส่ URL ที่ Render ให้หลัง deploy

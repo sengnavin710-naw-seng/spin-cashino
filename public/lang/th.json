@@ -1,0 +1,68 @@
+{
+    "nav": {
+        "title": "วงล้อนำโชค",
+        "logout": "ออกจากระบบ"
+    },
+    "spin": {
+        "enterCode": "กรอกรหัส",
+        "spinNow": "หมุนเลย",
+        "spinning": "กำลังหมุน..."
+    },
+    "history": {
+        "title": "ประวัติ",
+        "time": "เวลา",
+        "user": "ผู้ใช้",
+        "prize": "รางวัล",
+        "noHistory": "ยังไม่มีประวัติการหมุน",
+        "filterByDate": "กรองตามวัน",
+        "clearAll": "ลบทั้งหมด"
+    },
+    "auth": {
+        "login": "เข้าสู่ระบบ",
+        "register": "สมัครสมาชิก",
+        "username": "ชื่อผู้ใช้",
+        "password": "รหัสผ่าน",
+        "confirmPassword": "ยืนยันรหัสผ่าน",
+        "loginSuccess": "เข้าสู่ระบบสำเร็จ!",
+        "registerSuccess": "สมัครสมาชิกสำเร็จ!",
+        "invalidCredentials": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+        "enterUsername": "กรอกชื่อผู้ใช้",
+        "rememberMe": "จดจำฉัน",
+        "play": "เล่นเลย",
+        "welcomeBack": "ยินดีต้อนรับกลับ",
+        "connecting": "กำลังเชื่อมต่อ..."
+    },
+    "messages": {
+        "congrats": "ยินดีด้วย!",
+        "youWon": "คุณได้รับ",
+        "invalidCode": "รหัสไม่ถูกต้อง",
+        "codeUsed": "รหัสถูกใช้ไปแล้ว",
+        "codeExpired": "รหัสหมดอายุแล้ว",
+        "codeDisabled": "รหัสถูกปิดใช้งาน",
+        "error": "เกิดข้อผิดพลาด",
+        "claimPrize": "รับรางวัล",
+        "connectionError": "เชื่อมต่อไม่สำเร็จ",
+        "tooManyRequests": "คำขอมากเกินไป กรุณารอสักครู่",
+        "userBlocked": "บัญชีของคุณถูกระงับ"
+    },
+    "alerts": {
+        "logoutTitle": "ออกจากระบบ?",
+        "logoutText": "คุณต้องเข้าสู่ระบบอีกครั้งเพื่อเล่น",
+        "logoutConfirm": "ออก",
+        "logoutCancel": "ยกเลิก",
+        "errorTitle": "อุ๊ปส์...",
+        "codeError": "รหัสไม่ถูกต้อง",
+        "welcome": "ยินดีต้อนรับสู่คาสิโน!",
+        "clearHistoryConfirm": "ลบประวัติทั้งหมด?"
+    },
+    "common": {
+        "loading": "กำลังโหลด...",
+        "save": "บันทึก",
+        "cancel": "ยกเลิก",
+        "confirm": "ยืนยัน",
+        "delete": "ลบ",
+        "edit": "แก้ไข",
+        "yes": "ใช่",
+        "no": "ไม่"
+    }
+}
