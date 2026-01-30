@@ -123,6 +123,8 @@ const initSocket = (server, sessionMiddleware) => {
     // --- Public Namespace (Active User Tracking) ---
     io.on('connection', (socket) => {
         const session = socket.request.session;
+        let registeredUserId = null;
+        let registeredUsername = null;
 
         console.log('[Socket] User connection:', {
             socketId: socket.id,
@@ -130,9 +132,12 @@ const initSocket = (server, sessionMiddleware) => {
             hasUser: !!(session && session.user)
         });
 
-        if (session && session.user && session.user.id) {
-            const userId = session.user.id.toString();
-            const username = session.user.username || 'Unknown';
+        // Helper function to register user presence
+        const registerUserPresence = (userId, username) => {
+            if (registeredUserId) return; // Already registered
+
+            registeredUserId = userId;
+            registeredUsername = username;
 
             if (!activeUsers.has(userId)) {
                 activeUsers.set(userId, new Set());
@@ -145,19 +150,51 @@ const initSocket = (server, sessionMiddleware) => {
             if (activeUsers.get(userId).size === 1) {
                 broadcastKpis(); // Active Users count changed
             }
+        };
 
-            socket.on('disconnect', () => {
-                const userSockets = activeUsers.get(userId);
+        // Method 1: Check session immediately on connection
+        if (session && session.user && session.user.id) {
+            const userId = session.user.id.toString();
+            const username = session.user.username || 'Unknown';
+            registerUserPresence(userId, username);
+        }
+
+        // Method 2: Allow client to send presence event (for delayed session cases)
+        socket.on('user:register', async (data) => {
+            if (registeredUserId) return; // Already registered
+
+            const { username } = data || {};
+            if (!username) return;
+
+            try {
+                // Look up user in database to get their ID
+                const user = await User.findOne({
+                    username: { $regex: new RegExp(`^${username.trim()}$`, 'i') }
+                });
+
+                if (user && !user.isBlocked) {
+                    registerUserPresence(user._id.toString(), user.username);
+                    socket.emit('user:registered', { ok: true });
+                }
+            } catch (error) {
+                console.error('[Socket] User register error:', error);
+            }
+        });
+
+        // Handle disconnect - clean up user presence
+        socket.on('disconnect', () => {
+            if (registeredUserId) {
+                const userSockets = activeUsers.get(registeredUserId);
                 if (userSockets) {
                     userSockets.delete(socket.id);
                     if (userSockets.size === 0) {
-                        activeUsers.delete(userId);
-                        console.log(`[Socket] User went offline: ${username}`);
+                        activeUsers.delete(registeredUserId);
+                        console.log(`[Socket] User went offline: ${registeredUsername}`);
                         broadcastKpis(); // Active Users count changed
                     }
                 }
-            });
-        }
+            }
+        });
     });
 
     console.log('[Socket] ✅ Socket.IO initialized successfully');

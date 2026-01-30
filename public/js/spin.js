@@ -128,6 +128,18 @@ const App = {
 
         State.socket.on('connect', () => {
             console.log('[Socket] User connected for presence:', State.socket.id);
+
+            // ✅ Register user presence immediately after connection
+            if (State.currentUser) {
+                State.socket.emit('user:register', { username: State.currentUser });
+                console.log('[Socket] Sent user:register for:', State.currentUser);
+            }
+        });
+
+        State.socket.on('user:registered', (data) => {
+            if (data.ok) {
+                console.log('[Socket] ✅ User presence registered successfully');
+            }
         });
 
         State.socket.on('disconnect', (reason) => {
